@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application &amp; Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="app-header">
+            <div class="header-badge">Online Portal</div>
+            <h1>Application &amp; Registration Form</h1>
+            <p class="subtitle">Complete the details below to submit your registration. Your formatted confirmation summary will be generated immediately upon submission.</p>
+        </header>
+
+        <main class="main-container">
+            <!-- Form Error Summary Banner -->
+            <div id="formAlert" class="alert alert-error hidden" role="alert" aria-live="polite">
+                <strong>Please review the highlighted fields:</strong>
+                <ul id="formAlertList"></ul>
+            </div>
+
+            <!-- Registration Form Card -->
+            <section id="formSection" class="card form-card" aria-labelledby="formHeading">
+                <div class="card-header">
+                    <h2 id="formHeading">Applicant Details</h2>
+                    <span class="required-note"><span class="req">*</span> Indicates required field</span>
+                </div>
+
+                <form id="registrationForm" action="submit.php" method="POST" novalidate>
+                    <!-- Section 1: Personal Information -->
+                    <fieldset class="form-section">
+                        <legend>1. Personal Information</legend>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="req">*</span></label>
+                                <input type="text" id="fullName" name="full_name" placeholder="e.g., Priya Sharma" maxlength="100" required autocomplete="name">
+                                <span class="error-msg" id="err_fullName"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="e.g., priya@example.com" maxlength="120" required autocomplete="email">
+                                <span class="error-msg" id="err_email"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="req">*</span></label>
+                                <input type="tel" id="phone" name="phone" placeholder="e.g., +91 98765 43210" maxlength="20" required autocomplete="tel">
+                                <span class="error-msg" id="err_phone"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dob">Date of Birth <span class="req">*</span></label>
+                                <input type="date" id="dob" name="dob" required autocomplete="bday">
+                                <span class="error-msg" id="err_dob"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-16">
+                            <label>Gender <span class="req">*</span></label>
+                            <div class="inline-options" id="genderGroup">
+                                <label class="option-pill">
+                                    <input type="radio" name="gender" value="Female" required>
+                                    <span>Female</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="radio" name="gender" value="Male">
+                                    <span>Male</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="radio" name="gender" value="Non-binary">
+                                    <span>Non-binary</span>
+                                </label>
+                                <label class="option-pill">
+                                    <input type="radio" name="gender" value="Prefer not to say">
+                                    <span>Prefer not to say</span>
+                                </label>
+                            </div>
+                            <span class="error-msg" id="err_gender"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Section 2: Address & Contact -->
+                    <fieldset class="form-section">
+                        <legend>2. Address &amp; Location</legend>
+                        <div class="form-group">
+                            <label for="address">Street Address <span class="req">*</span></label>
+                            <input type="text" id="address" name="address" placeholder="House/Flat No., Street, Locality" maxlength="200" required autocomplete="street-address">
+                            <span class="error-msg" id="err_address"></span>
+                        </div>
+
+                        <div class="grid-3 mt-16">
+                            <div class="form-group">
+                                <label for="city">City <span class="req">*</span></label>
+                                <input type="text" id="city" name="city" placeholder="e.g., Bengaluru" maxlength="80" required autocomplete="address-level2">
+                                <span class="error-msg" id="err_city"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="state">State / Province <span class="req">*</span></label>
+                                <input type="text" id="state" name="state" placeholder="e.g., Karnataka" maxlength="80" required autocomplete="address-level1">
+                                <span class="error-msg" id="err_state"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="postalCode">Postal / ZIP Code <span class="req">*</span></label>
+                                <input type="text" id="postalCode" name="postal_code" placeholder="e.g., 560001" maxlength="15" required autocomplete="postal-code">
+                                <span class="error-msg" id="err_postalCode"></span>
+                            </div>
+                        </div>
+
+                        <div class="grid-2 mt-16">
+                            <div class="form-group">
+                                <label for="country">Country <span class="req">*</span></label>
+                                <select id="country" name="country" required autocomplete="country-name">
+                                    <option value="">-- Select Country --</option>
+                                    <option value="India">India</option>
+                                    <option value="United States">United States</option>
+                                    <option value="United Kingdom">United Kingdom</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="Australia">Australia</option>
+                                    <option value="Germany">Germany</option>
+                                    <option value="Singapore">Singapore</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <span class="error-msg" id="err_country"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Preferred Contact Method <span class="req">*</span></label>
+                                <div class="inline-options" id="contactMethodGroup">
+                                    <label class="option-pill">
+                                        <input type="radio" name="contact_method" value="Email" checked required>
+                                        <span>Email</span>
+                                    </label>
+                                    <label class="option-pill">
+                                        <input type="radio" name="contact_method" value="Phone">
+                                        <span>Phone</span>
+                                    </label>
+                                    <label class="option-pill">
+                                        <input type="radio" name="contact_method" value="WhatsApp / SMS">
+                                        <span>WhatsApp / SMS</span>
+                                    </label>
+                                </div>
+                                <span class="error-msg" id="err_contactMethod"></span>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Section 3: Application Details -->
+                    <fieldset class="form-section">
+                        <legend>3. Application Details</legend>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label for="applicationType">Application Category <span class="req">*</span></label>
+                                <select id="applicationType" name="application_type" required>
+                                    <option value="">-- Select Category --</option>
+                                    <option value="Program / Course Enrollment">Program / Course Enrollment</option>
+                                    <option value="Workshop / Event Registration">Workshop / Event Registration</option>
+                                    <option value="Internship / Career Application">Internship / Career Application</option>
+                                    <option value="Community Membership">Community Membership</option>
+                                </select>
+                                <span class="error-msg" id="err_applicationType"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="qualification">Highest Qualification <span class="req">*</span></label>
+                                <select id="qualification" name="qualification" required>
+                                    <option value="">-- Select Qualification --</option>
+                                    <option value="High School / Diploma">High School / Diploma</option>
+                                    <option value="Bachelor's Degree">Bachelor's Degree</option>
+                                    <option value="Master's Degree">Master's Degree</option>
+                                    <option value="Doctorate (Ph.D.)">Doctorate (Ph.D.)</option>
+                                    <option value="Professional Certification">Professional Certification</option>
+                                </select>
+                                <span class="error-msg" id="err_qualification"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-16">
+                            <label for="organization">Institution / Organization</label>
+                            <input type="text" id="organization" name="organization" placeholder="University, School, or Company name (optional)" maxlength="120">
+                            <span class="error-msg" id="err_organization"></span>
+                        </div>
+
+                        <div class="form-group mt-16">
+                            <label>Areas of Interest / Skills <span class="req">*</span> <span class="hint">(Select at least one)</span></label>
+                            <div class="checkbox-grid" id="skillsGroup">
+                                <label class="check-card">
+                                    <input type="checkbox" name="skills[]" value="Web Development">
+                                    <span>Web Development</span>
+                                </label>
+                                <label class="check-card">
+                                    <input type="checkbox" name="skills[]" value="UI/UX Design">
+                                    <span>UI/UX Design</span>
+                                </label>
+                                <label class="check-card">
+                                    <input type="checkbox" name="skills[]" value="Data Science & AI">
+                                    <span>Data Science &amp; AI</span>
+                                </label>
+                                <label class="check-card">
+                                    <input type="checkbox" name="skills[]" value="Cloud & DevOps">
+                                    <span>Cloud &amp; DevOps</span>
+                                </label>
+                                <label class="check-card">
+                                    <input type="checkbox" name="skills[]" value="Mobile Apps">
+                                    <span>Mobile Apps</span>
+                                </label>
+                                <label class="check-card">
+                                    <input type="checkbox" name="skills[]" value="Project Management">
+                                    <span>Project Management</span>
+                                </label>
+                            </div>
+                            <span class="error-msg" id="err_skills"></span>
+                        </div>
+
+                        <div class="form-group mt-16">
+                            <div class="label-row">
+                                <label for="bio">Statement of Purpose / Additional Notes <span class="req">*</span></label>
+                                <span class="char-counter" id="bioCounter">0 / 500</span>
+                            </div>
+                            <textarea id="bio" name="bio" rows="4" maxlength="500" placeholder="Briefly describe your background, goals, or reason for applying (minimum 20 characters)..." required></textarea>
+                            <span class="error-msg" id="err_bio"></span>
+                        </div>
+                    </fieldset>
+
+                    <!-- Declaration -->
+                    <div class="declaration-box">
+                        <label class="checkbox-inline">
+                            <input type="checkbox" id="terms" name="terms" value="1" required>
+                            <span>I confirm that the information provided above is accurate and complete to the best of my knowledge. <span class="req">*</span></span>
+                        </label>
+                        <span class="error-msg" id="err_terms"></span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" id="resetBtn" class="btn btn-secondary">Clear Form</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary">
+                            <span class="btn-text">Submit Application</span>
+                            <span class="btn-spinner hidden" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Formatted Submission Summary Card (populated dynamically by jQuery after PHP response) -->
+            <section id="resultSection" class="card result-card hidden" aria-live="polite">
+                <div class="result-banner">
+                    <div class="status-icon" aria-hidden="true">&#10003;</div>
+                    <div>
+                        <span class="status-label">Registration Confirmed</span>
+                        <h2>Application Submitted Successfully</h2>
+                    </div>
+                </div>
+
+                <div class="meta-strip">
+                    <div class="meta-item">
+                        <span class="meta-key">Reference ID</span>
+                        <span class="meta-val code-font" id="res_refId">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-key">Submitted On</span>
+                        <span class="meta-val" id="res_submittedAt">-</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-key">Status</span>
+                        <span class="status-badge">Verified &amp; Recorded</span>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-block">
+                        <h3>Personal Information</h3>
+                        <dl class="detail-list">
+                            <div class="detail-row">
+                                <dt>Full Name</dt>
+                                <dd id="res_fullName">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>Email Address</dt>
+                                <dd id="res_email">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>Phone Number</dt>
+                                <dd id="res_phone">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>Date of Birth</dt>
+                                <dd id="res_dob">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>Gender</dt>
+                                <dd id="res_gender">-</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="summary-block">
+                        <h3>Address &amp; Contact</h3>
+                        <dl class="detail-list">
+                            <div class="detail-row">
+                                <dt>Street Address</dt>
+                                <dd id="res_address">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>City &amp; State</dt>
+                                <dd id="res_cityState">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>Postal / ZIP Code</dt>
+                                <dd id="res_postalCode">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>Country</dt>
+                                <dd id="res_country">-</dd>
+                            </div>
+                            <div class="detail-row">
+                                <dt>Preferred Contact</dt>
+                                <dd id="res_contactMethod">-</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="summary-block mt-20">
+                    <h3>Application Profile</h3>
+                    <dl class="detail-list two-col-dl">
+                        <div class="detail-row">
+                            <dt>Application Category</dt>
+                            <dd id="res_applicationType">-</dd>
+                        </div>
+                        <div class="detail-row">
+                            <dt>Highest Qualification</dt>
+                            <dd id="res_qualification">-</dd>
+                        </div>
+                        <div class="detail-row">
+                            <dt>Institution / Organization</dt>
+                            <dd id="res_organization">-</dd>
+                        </div>
+                    </dl>
+
+                    <div class="mt-16">
+                        <span class="sub-label">Selected Areas of Interest / Skills</span>
+                        <div id="res_skills" class="tag-list"></div>
+                    </div>
+
+                    <div class="mt-16">
+                        <span class="sub-label">Statement of Purpose / Notes</span>
+                        <blockquote id="res_bio" class="statement-box"></blockquote>
+                    </div>
+                </div>
+
+                <div class="result-actions no-print">
+                    <button type="button" id="printBtn" class="btn btn-secondary">Print / Save PDF</button>
+                    <button type="button" id="newApplicationBtn" class="btn btn-primary">Submit Another Application</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer no-print">
+            <p>Online Application &amp; Registration System &bull; Built with HTML5, CSS3, JavaScript, jQuery &amp; PHP</p>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
